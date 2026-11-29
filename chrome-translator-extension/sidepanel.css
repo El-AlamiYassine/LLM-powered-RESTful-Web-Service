@@ -1,0 +1,254 @@
+/* ---------- Tokens: Majorelle blue + saffron ---------- */
+:root {
+    --blue-900: #141a52;
+    --blue-700: #1f2c9b;
+    --blue-600: #2a3bc4;
+    --blue-50: #eef0fc;
+    --saffron: #f4b32a;
+    --saffron-deep: #dc9a0e;
+    --page: #f5f6fb;
+    --surface: #ffffff;
+    --ink: #151a3a;
+    --ink-soft: #596086;
+    --line: #dde0f0;
+    --error: #b3261e;
+
+    --font-ui: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --font-ar: "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+
+    --zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='white' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='9' y='9' width='26' height='26'/%3E%3Crect x='9' y='9' width='26' height='26' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #0c1030;
+        --surface: #151a46;
+        --blue-50: #1b2260;
+        --ink: #eceefc;
+        --ink-soft: #a3a9d6;
+        --line: #2a3270;
+        --error: #f2b8b5;
+    }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+}
+
+/* ---------- Hero band ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 18px 54px;
+    color: #fff;
+    background: var(--zellige), linear-gradient(135deg, var(--blue-600), var(--blue-900));
+}
+
+.logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 21px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+
+.subtitle {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Single card with two panes ---------- */
+.card {
+    margin-top: -34px;              /* overlaps the hero band */
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 14px 32px rgba(20, 26, 82, 0.16);
+}
+
+.pane { padding: 16px 16px 18px; }
+
+label,
+.result h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+/* ---------- Source pane ---------- */
+textarea {
+    display: block;
+    width: 100%;
+    height: 112px;
+    padding: 0;
+    resize: vertical;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+}
+
+textarea::placeholder { color: var(--ink-soft); opacity: 0.75; }
+textarea:focus { outline: none; }
+.source:focus-within label { color: var(--blue-600); }
+@media (prefers-color-scheme: dark) {
+    .source:focus-within label { color: var(--saffron); }
+}
+
+/* ---------- Divider with the action button ---------- */
+.divider {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 0;
+    border-top: 1px dashed var(--line);
+}
+
+#translateBtn {
+    position: absolute;
+    top: 0;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px 10px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-900);
+    background: var(--saffron);
+    border: 4px solid var(--surface);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(220, 154, 14, 0.4);
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+#translateBtn svg { flex: none; }
+#translateBtn:hover { background: var(--saffron-deep); }
+#translateBtn:active { transform: translateY(-48%); }
+
+#translateBtn:focus-visible {
+    outline: 3px solid var(--blue-600);
+    outline-offset: 2px;
+}
+
+#translateBtn[aria-busy="true"] { cursor: progress; opacity: 0.85; }
+#translateBtn[aria-busy="true"] svg { display: none; }
+#translateBtn[aria-busy="true"]::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(20, 26, 82, 0.3);
+    border-top-color: var(--blue-900);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    #translateBtn[aria-busy="true"]::before { animation-duration: 2.5s; }
+    * { transition: none !important; }
+}
+
+/* ---------- Result pane: the memorable part ---------- */
+.result {
+    padding-top: 26px;
+    min-height: 150px;
+    background: var(--blue-50);
+    border-radius: 0 0 19px 19px;
+    border-right: 5px solid var(--saffron);   /* sits on the reading edge of RTL text */
+}
+
+.result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#copyBtn {
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-700);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+#copyBtn:hover { border-color: var(--blue-600); }
+#copyBtn:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+#copyBtn[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { #copyBtn { color: var(--ink); } }
+
+#translation {
+    margin: 4px 0 0;
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-ar);
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 2;
+    color: var(--blue-900);
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+    #translation { color: #fff; }
+}
+
+#translation.empty {
+    direction: ltr;
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+/* ---------- Status ---------- */
+#status {
+    min-height: 20px;
+    margin: 14px 4px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+#status.error { color: var(--error); font-weight: 700; }

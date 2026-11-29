@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Darija Translator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="logo" aria-hidden="true">🇲🇦</div>
+    <div>
+        <h1>Darija Translator</h1>
+        <p class="subtitle">Select text on any page and translate it.</p>
+    </div>
+</header>
+
+<div class="container">
+    <section class="card">
+        <div class="pane source">
+            <label for="originalText">Selected text</label>
+            <textarea id="originalText" placeholder="Select text from a webpage..."></textarea>
+        </div>
+
+        <div class="divider">
+            <button id="translateBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+                Translate
+            </button>
+        </div>
+
+        <div class="pane result" aria-live="polite">
+            <div class="result-head">
+                <h3>Darija</h3>
+                <button id="copyBtn" type="button" hidden>Copy</button>
+            </div>
+            <p id="translation" class="empty">Your translation will appear here.</p>
+        </div>
+    </section>
+
+    <p id="status" role="status"></p>
+</div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
