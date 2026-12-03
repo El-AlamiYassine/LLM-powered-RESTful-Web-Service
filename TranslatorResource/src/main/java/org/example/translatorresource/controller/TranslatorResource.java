@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import org.example.translatorresource.dto.TranslationRequest;
 import org.example.translatorresource.dto.TranslationResponse;
 import org.example.translatorresource.service.TranslationService;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
