@@ -1,6 +1,5 @@
 package org.example.translatorresource.service;
 
-import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.example.translatorresource.dto.TranslationRequest;
 import org.example.translatorresource.dto.TranslationResponse;
