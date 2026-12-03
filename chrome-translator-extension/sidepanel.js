@@ -1,4 +1,3 @@
-
 const originalText = document.getElementById("originalText");
 const translation = document.getElementById("translation");
 const translateBtn = document.getElementById("translateBtn");
@@ -12,13 +11,31 @@ const API_URL = "http://localhost:8080/api/translate";
 
 // Récupérer automatiquement le texte sélectionné
 async function loadSelectedText() {
-    const data = await chrome.storage.local.get("selectedText");
+    const data = await chrome.storage.local.get({ selectedText: "" });
 
     if (data.selectedText) {
         originalText.value = data.selectedText;
-        translateText();
+
+        // Vider le stockage avant la traduction
+        await chrome.storage.local.set({ selectedText: "" });
+
+        // Traduction automatique
+        await translateText();
     }
 }
+
+// Écouter les changements du texte sélectionné
+chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName === "local" && changes.selectedText?.newValue) {
+        originalText.value = changes.selectedText.newValue;
+
+        // Effacer le texte stocké
+        chrome.storage.local.set({ selectedText: "" });
+
+        // Traduire automatiquement
+        translateText();
+    }
+});
 
 async function translateText() {
     const text = originalText.value.trim();
@@ -39,11 +56,11 @@ async function translateText() {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Basic ${credentials}`
+                Authorization: `Basic ${credentials}`,
             },
             body: JSON.stringify({
-                text: text
-            })
+                text: text,
+            }),
         });
 
         if (!response.ok) {
@@ -54,7 +71,6 @@ async function translateText() {
 
         translation.textContent = data.translation;
         status.textContent = "Translation completed!";
-
     } catch (error) {
         console.error(error);
         status.textContent = "Translation failed: " + error.message;
