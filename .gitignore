@@ -3,3 +3,4 @@
 chrome-translator-extension.crx
 chrome-translator-extension.pem
 .env
+.venv
