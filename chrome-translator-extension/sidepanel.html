@@ -1,48 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Darija Translator</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="sidepanel.css">
-</head>
-<body>
-
-<header class="hero">
-    <div class="logo" aria-hidden="true">🇲🇦</div>
-    <div>
-        <h1>Darija Translator</h1>
-        <p class="subtitle">Select text on any page and translate it.</p>
-    </div>
-</header>
-
-<div class="container">
-    <section class="card">
-        <div class="pane source">
-            <label for="originalText">Selected text</label>
-            <textarea id="originalText" placeholder="Select text from a webpage..."></textarea>
-        </div>
-
-        <div class="divider">
-            <button id="translateBtn" type="button">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
-                Translate
-            </button>
-        </div>
-
-        <div class="pane result" aria-live="polite">
-            <div class="result-head">
-                <h3>Darija</h3>
-                <button id="copyBtn" type="button" hidden>Copy</button>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Darija Translator</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap">
+        <link rel="stylesheet" href="sidepanel.css">
+    </head>
+    <body>
+        <header class="hero">
+            <div class="logo" aria-hidden="true">🇲🇦</div>
+            <div>
+                <h1>Darija Translator</h1>
+                <p class="subtitle">Select text, speak, or listen.</p>
             </div>
-            <p id="translation" class="empty">Your translation will appear here.</p>
+        </header>
+        
+        <div class="container">
+            <section class="card">
+                <div class="pane source">
+                    <div class="pane-head">
+                        <label for="originalText">Selected text</label>
+                        <select id="srcLang" title="Spoken language">
+                            <option value="fr-FR">🇫🇷 Français</option>
+                            <option value="en-US">🇬🇧 English</option>
+                            <option value="ar-MA">🇲🇦 Darija</option>
+                            <option value="ar-SA">🇸🇦 العربية</option>
+                            <option value="es-ES">🇪🇸 Español</option>
+                        </select>
+                    </div>
+                    <textarea id="originalText" placeholder="Select text from a webpage or press the mic..."></textarea>
+                    <div class="toolbar">
+                        <button id="micBtn" type="button" title="Speak">🎤 Speak</button>
+                        <button id="speakOrigBtn" type="button" title="Read original">🔊</button>
+                        <button id="clearBtn" type="button" title="Clear">🗑️</button>
+                    </div>
+                </div>
+        
+                <div class="divider">
+                    <button id="translateBtn" type="button">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>
+                        Translate
+                    </button>
+                </div>
+        
+                <div class="pane result" aria-live="polite">
+                    <div class="result-head">
+                        <h3>Darija</h3>
+                        <div class="toolbar">
+                            <button id="speakBtn" type="button" hidden>🔊 Listen</button>
+                            <button id="stopBtn" type="button" hidden>⏹</button>
+                            <button id="copyBtn" type="button" hidden>Copy</button>
+                        </div>
+                    </div>
+                    <p id="translation" class="empty">Your translation will appear here.</p>
+                </div>
+            </section>
+        
+            <section class="card settings">
+                <label class="row">
+                    <input type="checkbox" id="autoSpeak"> Auto-read translation
+                </label>
+                <label class="row">
+                    Speed
+                    <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9">
+                    <span id="rateValue">0.9×</span>
+                </label>
+            </section>
+        
+            <section class="card history">
+                <div class="result-head">
+                    <h3>History</h3>
+                    <button id="clearHistoryBtn" type="button">Clear</button>
+                </div>
+                <ul id="historyList"></ul>
+            </section>
+        
+            <p id="status" role="status"></p>
         </div>
-    </section>
-
-    <p id="status" role="status"></p>
-</div>
-
-<script src="sidepanel.js"></script>
-</body>
+        
+        <script src="sidepanel.js"></script>
+    </body>
 </html>
