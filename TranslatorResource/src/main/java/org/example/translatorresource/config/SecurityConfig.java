@@ -20,7 +20,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:8081")
+                List.of("*")
         );
 
         configuration.setAllowedMethods(
