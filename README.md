@@ -77,7 +77,7 @@ All client applications communicate with a centralized Spring Boot backend throu
 ## UML Diagrams
 
 ### 1. Class Diagram
-![Class Diagram](docs/class-diagram.png)
+![Class Diagram](docs/class diagram.jpeg)
 
 ### 2. Deployment Diagram
 ![Deployment Diagram](docs/deployment-diagram.png)
