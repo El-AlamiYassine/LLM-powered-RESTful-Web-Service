@@ -160,7 +160,7 @@ Make sure you have installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/LLM-powered-RESTful-Web-Service.git
+git clone https://github.com/El-AlamiYassine/LLM-powered-RESTful-Web-Service.git
 
 cd LLM-powered-RESTful-Web-Service
 ```
