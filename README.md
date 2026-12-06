@@ -1,64 +1,360 @@
-# Darija Translator – LLM-Powered Moroccan Darija Translator
+# LLM-Powered RESTful Web Service – Darija Translator
 
-## 1. Présentation du projet
+An LLM-powered translation platform that translates text from different languages, especially English, into Moroccan Arabic (Darija). The project provides a centralized RESTful API built with Spring Boot and multiple client applications, including a Chrome extension, a PHP web application, a Python application, and a React Native mobile application.
 
-Darija Translator est un projet universitaire qui consiste à développer une application intelligente capable de traduire du texte vers la darija marocaine en utilisant les grands modèles de langage (LLM).
+## Overview
 
-L'objectif est de faciliter la compréhension et la communication en darija grâce à l'intelligence artificielle.
+The main objective of this project is to make Moroccan Darija translation accessible through different platforms using Large Language Models (LLMs).
 
-## 2. Architecture technique
+The backend exposes a secured REST API that receives text from client applications, sends it to an LLM for translation, and returns the translated result.
 
-Le projet repose sur une architecture client-serveur.
+## Features
 
-Le backend est développé en Java avec Spring Boot. Il expose un service REST qui reçoit les demandes de traduction, communique avec un modèle de langage et retourne le résultat au client.
+### Backend – Spring Boot
+- RESTful API for text translation.
+- Integration with Groq LLM API.
+- Translation from different source languages into Moroccan Darija.
+- Layered architecture for better maintainability.
+- Basic Authentication for endpoint security.
+- JSON-based request and response handling.
 
-L'endpoint principal est :
+### Chrome Translator Extension
+- Built using Chrome Extension Manifest V3.
+- Integration with Chrome Side Panel API.
+- Context menu integration (right-click).
+- Automatic translation of selected text.
+- Speech translation.
+- Text-to-Speech (read translated text aloud).
 
-`POST /api/translate`
+### PHP Translator
+- Web-based translation interface.
+- Communication with the Spring Boot REST API.
+- Display of translated text.
 
-Le service utilise une authentification HTTP Basic pour protéger l'accès à l'API.
+### Python Translator
+- Python-based translation client.
+- Communication with the REST API.
+- Display of translation results.
 
-## 3. Fonctionnement
+### React Native Mobile Application
+- Cross-platform mobile application.
+- Translation through the REST API.
+- User-friendly interface.
 
-Le fonctionnement général est le suivant :
+## Project Architecture
 
-1. L'utilisateur saisit un texte.
-2. Le client envoie une requête HTTP au backend.
-3. Le backend vérifie l'authentification.
-4. Le service de traduction transmet le texte au modèle LLM.
-5. Le modèle génère une traduction en darija marocaine.
-6. Le backend retourne le résultat au client sous format JSON.
+The project follows a client-server architecture.
 
-## 4. Technologies
+All client applications communicate with a centralized Spring Boot backend through HTTP requests.
 
-- Java : développement backend.
-- Spring Boot : création de l'API REST.
-- Maven : gestion des dépendances.
-- Groq : modèle LLM initialement utilisé.
-- Chrome Extension Manifest V3 : intégration dans le navigateur.
-- PHP et Python : clients de communication avec l'API.
-- React Native : développement du client mobile.
+```text
+                 +----------------------+
+                 |     Groq LLM API     |
+                 +----------+-----------+
+                            |
+                            |
+                 +----------v-----------+
+                 |   Spring Boot API     |
+                 |   TranslatorResource |
+                 |                      |
+                 |   SecurityConfig     |
+                 |   TranslationService |
+                 |   DTOs               |
+                 +----------+-----------+
+                            |
+             +--------------+--------------+
+             |              |              |
+       +-----v-----+  +-----v-----+  +-----v------+
+       |  Chrome   |  |    PHP    |  |   Python   |
+       | Extension |  |   Client  |  |   Client   |
+       +-----------+  +-----------+  +------------+
+                            |
+                     +------v-------+
+                     | React Native |
+                     | Mobile App   |
+                     +--------------+
+```
 
-## 5. Extension Chrome
+## Technologies Used
 
-L'extension Chrome permet à l'utilisateur de sélectionner du texte sur une page web et de demander sa traduction vers la darija marocaine.
+| Component | Technologies |
+|---|---|
+| Backend | Java, Spring Boot, Maven |
+| REST API | Spring Web, HTTP, JSON |
+| LLM | Groq API |
+| Security | Spring Security, Basic Authentication |
+| Chrome Extension | JavaScript, HTML, CSS, Manifest V3 |
+| PHP Client | PHP, HTML, CSS |
+| Python Client | Python |
+| Mobile Application | React Native, Expo |
+| API Testing | Postman |
+| Version Control | Git, GitHub |
 
-Elle utilise le menu contextuel et le panneau latéral de Chrome pour présenter le résultat.
+## Project Structure
 
-## 6. Sécurité
+```text
+LLM-powered-RESTful-Web-Service/
+│
+├── chrome-translator-extension/
+│   ├── background.js
+│   ├── manifest.json
+│   ├── permissions.html
+│   ├── permissions.js
+│   ├── sidepanel.css
+│   ├── sidepanel.html
+│   └── sidepanel.js
+│
+├── DarijaTranslator/
+│   ├── assets/
+│   ├── App.js
+│   ├── index.js
+│   ├── app.json
+│   └── package.json
+│
+├── php-translator/
+│   ├── index.php
+│   ├── view.php
+│   ├── style.css
+│   └── composer.json
+│
+├── python-translator/
+│   └── main.py
+│
+├── TranslatorResource/
+│   ├── pom.xml
+│   └── src/
+│       └── main/
+│           ├── java/org/example/translatorresource/
+│           │   ├── config/
+│           │   │   └── SecurityConfig.java
+│           │   ├── controller/
+│           │   │   └── TranslatorResource.java
+│           │   ├── dto/
+│           │   │   ├── TranslationRequest.java
+│           │   │   └── TranslationResponse.java
+│           │   ├── service/
+│           │   │   └── TranslationService.java
+│           │   └── TranslatorResourceApplication.java
+│           │
+│           └── resources/
+│               └── application.properties
+│
+└── .gitignore
+```
 
-L'API utilise l'authentification HTTP Basic. Les requêtes doivent être authentifiées avant d'accéder au service de traduction.
+## Getting Started
 
-## 7. Objectifs pédagogiques
+### Prerequisites
 
-Ce projet permet de mettre en pratique :
-- Le développement de services REST avec Spring Boot.
-- L'intégration d'un grand modèle de langage.
-- La communication entre plusieurs clients et un backend.
-- L'authentification d'une API.
-- Le développement d'une extension Chrome.
-- L'intégration de technologies modernes dans une architecture distribuée.
+Make sure you have installed:
 
-## 8. Conclusion
+- Java JDK 17 or later (compatible with your Spring Boot version).
+- Maven.
+- Node.js and npm.
+- Python 3.
+- PHP and Composer.
+- Android Studio or an Android device/emulator (for mobile testing).
+- Google Chrome.
+- A Groq API key.
 
-Darija Translator illustre l'utilisation de l'intelligence artificielle pour valoriser la langue marocaine et rendre la traduction vers la darija plus accessible à travers différentes plateformes.
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/LLM-powered-RESTful-Web-Service.git
+
+cd LLM-powered-RESTful-Web-Service
+```
+
+### 2. Configure the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd TranslatorResource
+```
+
+Configure your Groq API key and authentication credentials in `src/main/resources/application.properties`.
+
+Example:
+
+```properties
+server.port=8080
+
+groq.api.key=${GROQ_API_KEY}
+```
+
+Set the environment variable containing your API key before starting the application.
+
+**Windows PowerShell:**
+
+```powershell
+$env:GROQ_API_KEY="your_groq_api_key"
+```
+
+Run the application:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+The backend will be available at:
+
+```text
+http://localhost:8080
+```
+
+### 3. Test the REST API
+
+You can test the translation endpoint using Postman, cURL, or Thunder Client.
+
+Example request:
+
+```http
+POST http://localhost:8080/api/translate
+```
+
+Headers:
+
+```text
+Content-Type: application/json
+Authorization: Basic <your_credentials>
+```
+
+Request body:
+
+```json
+{
+    "text": "Hello, how are you?",
+    "source": "English"
+}
+```
+
+Example response:
+
+```json
+{
+    "original": "Hello, how are you?",
+    "translation": "..."
+}
+```
+
+The translated text is returned in Moroccan Darija.
+
+### 4. Run the Chrome Extension
+
+1. Open Google Chrome.
+2. Navigate to `chrome://extensions/`.
+3. Enable Developer Mode.
+4. Click on **Load unpacked**.
+5. Select the `chrome-translator-extension` directory.
+6. Open any webpage.
+7. Select a text and right-click.
+8. Choose **Translate to Darija**.
+9. View the translation in the Chrome side panel.
+
+### 5. Run the PHP Client
+
+Navigate to the PHP directory:
+
+```bash
+cd php-translator
+```
+
+Install dependencies if required:
+
+```bash
+composer install
+```
+
+Start the PHP development server:
+
+```bash
+php -S localhost:8000
+```
+
+Open the application:
+
+```text
+http://localhost:8000
+```
+
+### 6. Run the Python Client
+
+Navigate to the Python directory:
+
+```bash
+cd python-translator
+```
+
+Install the required dependencies if applicable:
+
+```bash
+pip install requests
+```
+
+Run:
+
+```bash
+python main.py
+```
+
+### 7. Run the React Native Mobile Application
+
+Navigate to the mobile application directory:
+
+```bash
+cd DarijaTranslator
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start Expo:
+
+```bash
+npx expo start
+```
+
+Follow the Expo instructions to run the application on an emulator or physical device.
+
+**Note:** When testing on a physical device, replace `localhost` in the API URL with your computer's local network IP address.
+
+## Security
+
+The backend uses Basic Authentication to protect access to the translation endpoint.
+
+Client applications must provide valid authentication credentials when sending requests.
+
+**Important security recommendations:**
+- Never commit API keys or passwords to GitHub.
+- Store sensitive configuration values in environment variables.
+- Use HTTPS when deploying the application.
+- Avoid exposing credentials in client-side source code.
+
+## Future Improvements
+
+- Support for additional languages and dialects.
+- Improved translation accuracy and context understanding.
+- Conversation history and translation management.
+- More advanced voice-to-voice translation.
+- Cloud deployment of the REST API.
+- User authentication and authorization management.
+
+## Author
+
+**Yassine El Alami**
+
+Software Engineering Student | Master's Student in Web Intelligence and Data Science (WISD)
+
+## License
+
+This project is available under the MIT License. See the `LICENSE` file for more information.
