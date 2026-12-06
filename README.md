@@ -88,6 +88,12 @@ All client applications communicate with a centralized Spring Boot backend throu
 ### 4. Use Case Diagram
 ![Use Case Diagram](docs/use-case-diagram.jpeg)
 
+## Project Demonstration
+
+Watch the complete project presentation, including technical demo and code walkthrough:
+
+[▶ Watch Full Presentation (Google Drive)]([https://www.youtube.com/watch?v=VIDEO_ID](https://drive.google.com/file/d/1rQepRcdZhC1OpevkuldOdcNaKlxVt_t8/view?usp=sharing))
+
 ## Technologies Used
 
 | Component | Technologies |
@@ -355,15 +361,6 @@ Client applications must provide valid authentication credentials when sending r
 - Store sensitive configuration values in environment variables.
 - Use HTTPS when deploying the application.
 - Avoid exposing credentials in client-side source code.
-
-## Future Improvements
-
-- Support for additional languages and dialects.
-- Improved translation accuracy and context understanding.
-- Conversation history and translation management.
-- More advanced voice-to-voice translation.
-- Cloud deployment of the REST API.
-- User authentication and authorization management.
 
 ## Author
 
