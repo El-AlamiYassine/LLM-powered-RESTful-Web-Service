@@ -354,6 +354,3 @@ Client applications must provide valid authentication credentials when sending r
 
 Software Engineering Student | Master's Student in Web Intelligence and Data Science (WISD)
 
-## License
-
-This project is available under the MIT License. See the `LICENSE` file for more information.
