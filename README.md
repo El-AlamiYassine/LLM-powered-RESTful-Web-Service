@@ -8,6 +8,14 @@ The main objective of this project is to make Moroccan Darija translation access
 
 The backend exposes a secured REST API that receives text from client applications, sends it to an LLM for translation, and returns the translated result.
 
+## Project Demonstration
+
+Watch the complete project presentation, including technical demo and code walkthrough:
+
+[▶ Watch Full Presentation (Google Drive)](https://drive.google.com/file/d/1rQepRcdZhC1OpevkuldOdcNaKlxVt_t8/view?usp=sharing)
+
+## Technologies Used
+
 ## Features
 
 ### Backend – Spring Boot
@@ -88,13 +96,6 @@ All client applications communicate with a centralized Spring Boot backend throu
 ### 4. Use Case Diagram
 ![Use Case Diagram](docs/use-case-diagram.jpeg)
 
-## Project Demonstration
-
-Watch the complete project presentation, including technical demo and code walkthrough:
-
-[▶ Watch Full Presentation (Google Drive)]([https://www.youtube.com/watch?v=VIDEO_ID](https://drive.google.com/file/d/1rQepRcdZhC1OpevkuldOdcNaKlxVt_t8/view?usp=sharing))
-
-## Technologies Used
 
 | Component | Technologies |
 |---|---|
