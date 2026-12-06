@@ -74,6 +74,19 @@ All client applications communicate with a centralized Spring Boot backend throu
                      | Mobile App   |
                      +--------------+
 ```
+## UML Diagrams
+
+### 1. Class Diagram
+![Class Diagram](docs/class-diagram.png)
+
+### 2. Deployment Diagram
+![Deployment Diagram](docs/deployment-diagram.png)
+
+### 3. Sequence Diagram
+![Sequence Diagram](docs/sequence-diagram.png)
+
+### 4. Use Case Diagram
+![Use Case Diagram](docs/use-case-diagram.png)
 
 ## Technologies Used
 
