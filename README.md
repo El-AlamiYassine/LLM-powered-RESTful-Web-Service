@@ -230,8 +230,7 @@ Request body:
 
 ```json
 {
-    "text": "Hello, how are you?",
-    "source": "English"
+    "text": "Hello, how are you?"
 }
 ```
 
