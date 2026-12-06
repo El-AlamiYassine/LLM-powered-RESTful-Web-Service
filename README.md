@@ -123,7 +123,11 @@ LLM-powered-RESTful-Web-Service/
 │   ├── index.js
 │   ├── app.json
 │   └── package.json
-│
+│── docs/
+│   ├── class-diagram.png
+│   ├── deployment-diagram.png
+│   ├── sequence-diagram.png
+│   └── use-case-diagram.png
 ├── php-translator/
 │   ├── index.php
 │   ├── view.php
